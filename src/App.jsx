@@ -3,8 +3,9 @@ import ProjectGallery from "./ProjectGallery";
 import ThemeSwitcher from "./ThemeSwitcher";
 import "./FloatingNav.css";
 import useHashNavigation from "./useHashNavigation";
-import cvDownloadUrl from "./assets/Mahmood_Basirat_CV.pdf?url";
 import "./GlassCards.css";
+
+const showExperience = false;
 
 const skills = [
   { name: "Full-stack Development", cat: "dev" },
@@ -264,7 +265,7 @@ const projects = [
     },
     category: "Frontend",
     title: "Personal Portfolio",
-    summary: "The website you’re browsing: a home for my work, experience, and CV.",
+    summary: "The website you’re browsing: a home for my projects, skills, and education.",
     contribution: "Built the React interface, navigation, project galleries, and project detail readers.",
     goal: "Create a clean, recruiter-focused portfolio site.",
     work: [
@@ -1389,7 +1390,7 @@ export default function MahmoodPortfolio() {
             <a href="#about" onClick={(event) => { event.preventDefault(); scrollTo("about"); }}>About</a>
             <a href="#skills" onClick={(event) => { event.preventDefault(); scrollTo("skills"); }}>Skills</a>
             <a href="#tools" onClick={(event) => { event.preventDefault(); scrollTo("tools"); }}>Tools</a>
-            <a href="#experience" onClick={(event) => { event.preventDefault(); scrollTo("experience"); }}>Experience</a>
+            {showExperience && <a href="#experience" onClick={(event) => { event.preventDefault(); scrollTo("experience"); }}>Experience</a>}
             <a href="#projects" onClick={(event) => { event.preventDefault(); scrollTo("projects"); }}>Projects</a>
             <a href="#education" onClick={(event) => { event.preventDefault(); scrollTo("education"); }}>Education</a>
             <a href="#contact" onClick={(event) => { event.preventDefault(); scrollTo("contact"); }}>Contact</a>
@@ -1400,7 +1401,7 @@ export default function MahmoodPortfolio() {
           <div className="nav-brand">mahmood.basirat</div>
           <div className="nav-links">
             <a href="#about" onClick={(event) => { event.preventDefault(); scrollTo("about"); }} className={activeSection === "about" ? "active" : ""}>About</a>
-            <a href="#experience" onClick={(event) => { event.preventDefault(); scrollTo("experience"); }} className={activeSection === "experience" ? "active" : ""}>Experience</a>
+            {showExperience && <a href="#experience" onClick={(event) => { event.preventDefault(); scrollTo("experience"); }} className={activeSection === "experience" ? "active" : ""}>Experience</a>}
             <a href="#projects" onClick={(event) => { event.preventDefault(); scrollTo("projects"); }} className={activeSection === "projects" ? "active" : ""}>Projects</a>
             <a href="#education" onClick={(event) => { event.preventDefault(); scrollTo("education"); }} className={activeSection === "education" ? "active" : ""}>Education</a>
           </div>
@@ -1456,10 +1457,10 @@ export default function MahmoodPortfolio() {
                 <div className="profile-sub">Kabul, Afghanistan · Remote</div>
               </div>
               <div className="profile-stats">
-                <button type="button" className="stat" onClick={() => scrollTo("experience")} aria-label="Go to experience section">
+                {showExperience && <button type="button" className="stat" onClick={() => scrollTo("experience")} aria-label="Go to experience section">
                   <span className="stat-num">{experience.length}</span>
                   <span className="stat-label">Roles</span>
-                </button>
+                </button>}
                 <button type="button" className="stat" onClick={() => scrollTo("projects")} aria-label="Go to projects section">
                   <span className="stat-num">{projects.length}</span>
                   <span className="stat-label">Projects</span>
@@ -1536,6 +1537,7 @@ export default function MahmoodPortfolio() {
 
         <div className="divider" />
 
+        {showExperience && <>
         <section id="experience" className="wrap">
           <SectionHeader number="06" title="Experience" />
           <div className="exp-stack">
@@ -1556,6 +1558,8 @@ export default function MahmoodPortfolio() {
         </section>
 
         <div className="divider" />
+
+        </>}
 
         <section id="projects" className="wrap">
           <SectionHeader number="07" title="Selected Projects" />
@@ -1667,7 +1671,6 @@ export default function MahmoodPortfolio() {
               <h3 className="contact-h">Let's work<br />together.</h3>
               <p className="contact-p">Interested in working together on software, AI evaluation, or learning tools? Get in touch to discuss a project or collaboration.</p>
               <div className="contact-btns">
-                <a href={cvDownloadUrl} download="Mahmood_Basirat_CV.pdf" className="btn-primary">Download CV</a>
                 <a href="mailto:mbasirat6@gmail.com" className="btn-secondary">Email Me</a>
               </div>
             </div>
